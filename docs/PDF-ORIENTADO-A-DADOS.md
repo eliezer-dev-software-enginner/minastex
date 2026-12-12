@@ -36,6 +36,10 @@ total. A coluna `PREÇO/M²` preserva o preço comercial cadastrado no grupo; el
 também apresenta razão social/CNPJ, endereço, telefone e e-mail cadastrados para a
 Minastex; valores ausentes são omitidos.
 
+A descrição dos itens usa `wrap: true` no template. O motor aumenta a altura da
+linha conforme o texto e mantém a paginação da tabela, inclusive quando um item
+passa para a página seguinte.
+
 O resumo financeiro reserva 50% da largura útil para subtotal, IPI e total, de
 modo que valores usuais mantenham a fonte de 10 pt. A faixa `TOTAL DO PEDIDO`
 também usa `fitMode: "SHRINK"` como proteção para valores excepcionalmente longos:
@@ -72,3 +76,7 @@ cd java-world/utilities-pack
 cd ../../megalodonte-world/applications/minastex-pedidos
 ./gradlew test --tests minastex_pedidos.OrderTest --rerun-tasks
 ```
+
+O teste `OrderTest.generatesTenItemSampleOrder` gera um pedido fictício completo
+com 10 itens em `build/reports/pdf-preview/pedido-exemplo-10-itens.pdf` para
+revisão do layout e da quebra de descrições longas.

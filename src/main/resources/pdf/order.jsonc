@@ -89,7 +89,7 @@
       "textColor": "#263445", "alternateRowColor": "#F3F6FA",
       "borderColor": "#D7DFE9", "borderWidth": 0.45,
       "columns": [
-        { "header": "DESCRIÇÃO", "value": "${description}", "weight": 4.8 },
+        { "header": "DESCRIÇÃO", "value": "${description}", "weight": 4.8, "wrap": true },
         { "header": "QTD.", "value": "${quantity}", "weight": 1.4, "align": "CENTER" },
         { "header": "METRAGEM", "value": "${area}", "weight": 1.5, "align": "RIGHT" },
         { "header": "PREÇO/M²", "value": "${squareMeterPrice}", "weight": 1.4, "align": "RIGHT" },
