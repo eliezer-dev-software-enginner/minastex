@@ -16,6 +16,32 @@ import static org.junit.jupiter.api.Assertions.*;
 class OrderTest {
     @TempDir Path directory;
 
+    @Test void exportsCompleteLongItemDescription() throws Exception {
+        Store store = new Store(directory.resolve("long-description-data.json"));
+        Store.Order order = new Store.Order();
+        order.number = 1;
+        order.clientName = "Cliente de teste";
+        Store.Group group = new Store.Group();
+        group.materialName = "Painel decorativo branco texturizado com acabamento especial para ambientes internos";
+        group.price = new BigDecimal("10.00");
+        Store.Item item = new Store.Item();
+        item.length = new BigDecimal("2.000");
+        item.width = new BigDecimal("1.000");
+        item.quantity = 1;
+        group.items.add(item);
+        order.groups.add(group);
+        Path pdf = directory.resolve("long-description.pdf");
+
+        OrderPdf.write(order, store.data.company, pdf);
+
+        try (PDDocument document = PDDocument.load(pdf.toFile())) {
+            String text = new PDFTextStripper().getText(document);
+            assertTrue(text.contains("ambientes internos"));
+            assertTrue(text.contains("2.000 × 1.000 m"));
+            assertFalse(text.contains("…"));
+        }
+    }
+
     @Test void fillsMissingCompanyContactsWithoutOverwritingExistingValues() throws Exception {
         Path data = directory.resolve("data.json");
         Store store = new Store(data);

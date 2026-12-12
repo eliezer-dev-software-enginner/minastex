@@ -4,7 +4,7 @@ if (providers.gradleProperty("useLocalSources").orNull != "false") {
     includeBuild("../../framework/libraries/megalodonte-theme")
     includeBuild("../disgust") {
         dependencySubstitution {
-            substitute(module("disgust:distust-io-components")).using(project(":"))
+            substitute(module("disgust:distust-io-components")).using(project(":desktop"))
         }
     }
 }
