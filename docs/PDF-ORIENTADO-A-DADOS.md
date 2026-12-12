@@ -76,3 +76,7 @@ cd java-world/utilities-pack
 cd ../../megalodonte-world/applications/minastex-pedidos
 ./gradlew test --tests minastex_pedidos.OrderTest --rerun-tasks
 ```
+
+O teste `OrderTest.generatesTenItemSampleOrder` gera um pedido fictício completo
+com 10 itens em `build/reports/pdf-preview/pedido-exemplo-10-itens.pdf` para
+revisão do layout e da quebra de descrições longas.

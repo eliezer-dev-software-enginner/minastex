@@ -16,6 +16,59 @@ import static org.junit.jupiter.api.Assertions.*;
 class OrderTest {
     @TempDir Path directory;
 
+    @Test void generatesTenItemSampleOrder() throws Exception {
+        Store store = new Store(directory.resolve("sample-order-data.json"));
+        Store.Order order = new Store.Order();
+        order.number = 48022;
+        order.date = "2026-12-12";
+        order.clientName = "Cliente Exemplo Indústria e Comércio Ltda";
+        order.clientDocument = "12345678000190";
+        order.clientPhone = "32999998888";
+        order.clientEmail = "compras@cliente-exemplo.com.br";
+        order.clientAddress = "Rua das Indústrias, 250 - Centro - Ubá/MG";
+        order.weight = "850 kg";
+        order.freight = "18550";
+        order.payment = "50% na aprovação e 50% na retirada";
+        order.paymentTerm = "15 dias úteis";
+        order.pickupDate = "22/12/2026";
+        order.notes = "Pedido fictício para visualização do layout. Conferir medidas antes da produção.";
+        order.includeBank = true;
+        order.bankText = "Banco Exemplo | Agência 0001 | Conta 12345-6 | Minastex";
+        order.pixAccount = "06.340.287/0001-85";
+        order.ipiPercent = new BigDecimal("3.25");
+
+        String[] materials = {
+                "MDF Branco TX 18 mm", "Pré Cortado MDF CRU 25 mm",
+                "Painel decorativo branco texturizado com acabamento especial para ambientes internos",
+                "MDF Carvalho Natural 18 mm", "MDF Preto Fosco 15 mm",
+                "Painel laminado cinza claro 18 mm", "MDF Nogueira 18 mm",
+                "Pré Cortado MDF Branco 6 mm", "Painel amadeirado mel 18 mm",
+                "MDF Branco Ultra 25 mm"
+        };
+        for (int index = 0; index < materials.length; index++) {
+            Store.Group group = new Store.Group();
+            group.materialName = materials[index];
+            group.price = new BigDecimal("14.50").add(BigDecimal.valueOf(index));
+            Store.Item item = new Store.Item();
+            item.length = new BigDecimal("1.200").add(BigDecimal.valueOf(index, 2));
+            item.width = new BigDecimal("0.600");
+            item.quantity = 10 + index * 2;
+            group.items.add(item);
+            order.groups.add(group);
+        }
+        Path pdf = Path.of("build/reports/pdf-preview/pedido-exemplo-10-itens.pdf");
+        Files.createDirectories(pdf.getParent());
+        OrderPdf.write(order, store.data.company, pdf);
+
+        try (PDDocument document = PDDocument.load(pdf.toFile())) {
+            String text = new PDFTextStripper().getText(document);
+            assertTrue(text.contains("Cliente Exemplo Indústria e Comércio Ltda"));
+            assertTrue(text.contains("ambientes internos"));
+            assertTrue(text.contains("MDF Branco Ultra 25 mm"));
+            assertFalse(text.contains("…"));
+        }
+    }
+
     @Test void exportsCompleteLongItemDescription() throws Exception {
         Store store = new Store(directory.resolve("long-description-data.json"));
         Store.Order order = new Store.Order();
