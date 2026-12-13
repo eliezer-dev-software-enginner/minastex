@@ -29,7 +29,7 @@ o empacotador compartilhado usa o mesmo valor no instalador e na expansão de
 `{version}` em `packaging.toml`. Para publicar uma nova versão, altere somente:
 
 ```properties
-appVersion=0.1.1
+appVersion=0.1.4
 ```
 
 Não volte a declarar `version` em `[app]` no `packaging.toml`, pois isso criaria
