@@ -36,3 +36,18 @@ mv "/tmp/minastex-base/Minastex Pedidos" static/windows/<base>
 
 O primeiro app-image de um aplicativo novo precisa ser gerado no Windows ou no CI;
 `--refresh-app` só acelera os releases seguintes.
+
+## Formato de `windows/bases.toml`
+
+Cada seção entre colchetes (`[jdk25-javafx25.0.1]`) é o nome de uma pasta em
+`static/windows/`, e as chaves descrevem essa base:
+
+- `java`: versão do runtime Java da base, como aparece em `runtime/release`.
+- `javafx`: versão do JavaFX usada na base, igual à `javafx.version` do
+  `packaging.toml`.
+- `source`: de onde a base veio (URL do MSI de release, máquina Windows ou
+  execução do CI), para poder recriá-la depois.
+
+O arquivo é um registro de procedência: o `--refresh-app` valida o Java major e a
+presença de `javafx.controls` no runtime, mas ainda não lê nem compara estes
+campos. O comando usa o caminho passado em `--app-image`, não a seção do TOML.
