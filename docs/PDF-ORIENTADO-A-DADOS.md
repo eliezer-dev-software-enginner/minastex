@@ -63,13 +63,12 @@ O template de produção `src/main/resources/pdf/order.jsonc` usa fluxo,
 representa uma página de referência, mas não substitui a paginação do pedido
 de produção. Uma conversão precisa preservar o cabeçalho repetido e as linhas
 que continuam em páginas seguintes.
-Para editar o template de produção no Amigo PDF, carregue
-`src/main/resources/pdf/order.jsonc` e, para a prévia, selecione
-`docs/examples/order-preview-data.json`. Esse arquivo contém apenas dados
-ilustrativos e não é usado pelo pedido gerado em produção.
+O `order.jsonc` de produção ainda não pode ser aberto no canvas editável do
+Amigo PDF. O editor recusa esse arquivo sem substituir o documento visual aberto.
+`docs/examples/order-preview-data.json` contém dados ilustrativos para avaliar
+o template diretamente com o motor DataPdf; não é usado no pedido de produção.
 Os títulos de seção são compostos por `LINE` e `TEXT` com
-`spacingBefore` e `padding` horizontal. O Amigo PDF preserva o código de fluxo e
-permite editá-lo em JSONC; a prévia usa o mesmo motor DataPdf do aplicativo.
+`spacingBefore` e `padding` horizontal.
 
 ## Validação
 
