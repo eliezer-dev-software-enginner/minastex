@@ -1,0 +1,6 @@
+# Bases locais em static/windows/<base>. Os binários não entram no Git.
+
+[jdk25-javafx25.0.1]
+java = "25.0.5.1"
+javafx = "25.0.1"
+source = "https://github.com/eliezer-dev-software-enginner/minastex/releases/download/v0.1.3/Minastex.Pedidos-0.1.3.msi"

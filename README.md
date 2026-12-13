@@ -95,9 +95,21 @@ O workflow de empacotamento solicita a dependência `disgust` ao workflow
 compartilhado, que prepara também `pack-utilities` antes de compilar o aplicativo.
 O funcionamento e o diagnóstico estão em [Empacotamento no GitHub Actions](docs/EMPACOTAMENTO-CI.md).
 
+## Base Windows para MSIX
+
+O MSIX local reaproveita um app-image Windows guardado em `static/windows/`.
+A pasta não é versionada; a procedência fica em `static/windows/bases.toml`.
+
+```sh
+python3 scripts/package.py build msix \
+  --app-image static/windows/jdk25-javafx25.0.1 \
+  --refresh-app
+```
+
+A base atual usa Java 25.0.5.1 e JavaFX 25.0.1. Ao mudar o JDK ou o JavaFX, gere
+outra base no Windows. Instruções e validações estão em
+[`static/README.md`](static/README.md).
 
 ## Skill de UI para agentes
 
 O projeto inclui [`skills/megalodonte-native-ui/SKILL.md`](skills/megalodonte-native-ui/SKILL.md). O `AGENTS.md` instrui agentes a sincronizá-la e lê-la antes de alterar telas. Para fazê-la aparecer no menu `$` do Codex, instale o Megalodonte CLI (`pipx install --editable .` dentro de `framework/megalodonte-cli`) e execute `megalodonte skills install --project .`. Após atualizar o CLI, execute `megalodonte skills sync --project .` para trazer a versão atualizada; o vínculo instalado acompanhará o arquivo.
-# minastex
-# minastex
