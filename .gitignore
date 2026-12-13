@@ -4,3 +4,4 @@ dist/
 .packaging/
 .idea/
 *.iml
+static/windows/*/

@@ -21,3 +21,11 @@ exclude_natives = ["libjfxwebkit.so", "libjfxmedia.so", "jfxwebkit.dll"]
 [linux]
 package_name = "minastex-pedidos"
 menu_group = "Office"
+
+
+# microsoft store - Product identity:
+[microsoft_store]
+identity_name = "CoerenteInc.MinastexPedidos"
+publisher = "CN=409B2161-C3B8-4890-8EA3-7DBC7D8053A8"
+publisher_display_name = "Coerente Inc."
+language = "pt-BR"

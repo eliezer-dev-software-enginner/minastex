@@ -1,0 +1,29 @@
+{
+  "order": { "label": "PEDIDO", "number": "Nº 48021", "date": "23 de novembro de 2026" },
+  "company": {
+    "logo": "/assets/minastex-logo-pdf.png",
+    "legalLine": "MINASTEX IND. DE CORTE E PAINÉIS LTDA - 06.340.287/0001-85",
+    "address": "Ubá - Minas Gerais",
+    "phone": "(32) 3532-4583",
+    "email": "minastex@minastex.com.br",
+    "hasLegal": true, "hasAddress": true, "hasContact": true
+  },
+  "client": {
+    "name": "Cliente Exemplo Indústria e Comércio Ltda",
+    "document": "12.345.678/0001-90",
+    "phone": "(32) 99999-8888",
+    "email": "compras@cliente-exemplo.com.br",
+    "address": "Rua das Indústrias, 250 - Centro - Ubá/MG"
+  },
+  "hasClientContacts": true,
+  "items": [
+    { "description": "Painel decorativo branco texturizado para ambientes internos", "quantity": "14 peças", "area": "10,25 m²", "squareMeterPrice": "R$ 16,50", "value": "R$ 169,09" }
+  ],
+  "subtotal": "R$ 169,09", "ipiLabel": "IPI (3,25%)", "ipi": "R$ 5,50", "total": "R$ 174,59",
+  "notes": "Produzir conforme medidas conferidas.",
+  "payment": "50% na aprovação e 50% na retirada", "frete": "R$ 185,50", "prazo": "15 dias úteis",
+  "hasCommercialInfo": true, "podeExibirPagamento": true, "podeExibirFrete": true,
+  "podeExibirPrazo": true, "pickup": "10/12/2026", "peso": "1.250 kg",
+  "showBank": true, "bankText": "Banco Cooperativo | Agência 0001 | Conta 12345-6",
+  "pix": "06.340.287/0001-85", "podeExibirPix": true
+}

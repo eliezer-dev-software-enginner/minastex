@@ -5,16 +5,42 @@ import org.apache.pdfbox.rendering.PDFRenderer;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import pack.utilities.pdf.DataPdf;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import javax.imageio.ImageIO;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class OrderTest {
     @TempDir Path directory;
+
+    @SuppressWarnings("unchecked")
+    @Test void amigoPdfPreviewDataRendersProductionTemplateAcrossPages() throws Exception {
+        String template = Files.readString(Path.of("src/main/resources/pdf/order.jsonc"));
+        String sample = Files.readString(Path.of("docs/examples/order-preview-data.json"));
+        Map<String, Object> data = new ObjectMapper().readValue(sample, new TypeReference<>() {});
+        List<Map<String, Object>> rows = new ArrayList<>();
+        Map<String, Object> example = (Map<String, Object>) ((List<?>) data.get("items")).getFirst();
+        for (int i = 0; i < 90; i++) rows.add(example);
+        data.put("items", rows);
+        Path output = directory.resolve("amigo-preview.pdf");
+        DataPdf.write(output, template, data);
+        try (PDDocument document = PDDocument.load(output.toFile())) {
+            assertTrue(document.getNumberOfPages() > 1);
+            String text = new PDFTextStripper().getText(document);
+            assertTrue(text.contains("DADOS DO CLIENTE"));
+            assertTrue(text.contains("ITENS DO PEDIDO"));
+            assertTrue(text.contains("PIX:"));
+        }
+    }
 
     @Test void generatesTenItemSampleOrder() throws Exception {
         Store store = new Store(directory.resolve("sample-order-data.json"));
