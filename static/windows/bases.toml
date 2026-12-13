@@ -1,10 +1,8 @@
 # Bases locais em static/windows/<base>. Os binários não entram no Git.
 #
 # Cada seção [nome] descreve a pasta static/windows/<nome>/.
-# java e javafx registram o runtime da base; source indica de onde ela veio.
-# Estes dados são apenas procedência: o empacotador ainda não os lê.
+# java e javafx registram o runtime exigido por essa base.
 
 [jdk25-javafx25.0.1]
 java = "25.0.5.1"
 javafx = "25.0.1"
-source = "https://github.com/eliezer-dev-software-enginner/minastex/releases/download/v0.1.3/Minastex.Pedidos-0.1.3.msi"

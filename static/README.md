@@ -45,9 +45,8 @@ Cada seção entre colchetes (`[jdk25-javafx25.0.1]`) é o nome de uma pasta em
 - `java`: versão do runtime Java da base, como aparece em `runtime/release`.
 - `javafx`: versão do JavaFX usada na base, igual à `javafx.version` do
   `packaging.toml`.
-- `source`: de onde a base veio (URL do MSI de release, máquina Windows ou
-  execução do CI), para poder recriá-la depois.
 
-O arquivo é um registro de procedência: o `--refresh-app` valida o Java major e a
-presença de `javafx.controls` no runtime, mas ainda não lê nem compara estes
-campos. O comando usa o caminho passado em `--app-image`, não a seção do TOML.
+O arquivo é um registro legível dos requisitos: o `--refresh-app` valida o Java
+major e a presença de `javafx.controls` no runtime, mas ainda não lê nem compara
+estes campos. O comando usa o caminho passado em `--app-image`, não a seção do
+TOML.
