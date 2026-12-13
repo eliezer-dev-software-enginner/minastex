@@ -394,6 +394,7 @@ class OrderTest {
         order.clientEmail = "compras@cliente.com.br";
         order.clientAddress = "Rua de teste, 123 - Centro"; order.includeBank = true;
         order.bankText = "Banco Teste | PIX abc123";
+        order.pixAccount = "abc123";
         Store.Group group = new Store.Group(); group.materialName = "Branco Gelo MTX";
         group.price = new BigDecimal("12.94");
         for (int i = 0; i < 90; i++) group.items.add(new Store.Item());
@@ -418,6 +419,7 @@ class OrderTest {
             assertTrue(text.contains("ITENS DO PEDIDO"));
             assertFalse(text.contains("INFORMAÇÕES COMERCIAIS"));
             assertTrue(text.contains("Banco Teste"));
+            assertTrue(text.contains("PIX: abc123"));
             Path preview = Path.of("build/reports/pdf-preview/order-page-1.png");
             Files.createDirectories(preview.getParent());
             ImageIO.write(new PDFRenderer(document).renderImageWithDPI(0, 144), "png", preview.toFile());
@@ -426,6 +428,7 @@ class OrderTest {
         OrderPdf.write(order, store.data.company, pdf);
         try (PDDocument document = PDDocument.load(pdf.toFile())) {
             assertFalse(new PDFTextStripper().getText(document).contains("Banco Teste"));
+            assertFalse(new PDFTextStripper().getText(document).contains("PIX: abc123"));
         }
     }
 }

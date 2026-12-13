@@ -53,6 +53,10 @@ os campos de contato que ainda não existiam.
 Documento, telefone, e-mail, endereço, observações, forma de pagamento, frete e
 prazo são blocos opcionais: o PDF não renderiza o respectivo rótulo nem reserva
 sua área quando o valor está vazio.
+O mapeamento de dados calcula `podeExibirPagamento`, `podeExibirFrete`,
+`podeExibirPrazo` e `podeExibirPix`. Cada condição representa a regra completa
+de presença do campo; por exemplo, `podeExibirPix` exige dados bancários
+habilitados e preenchidos, além de uma chave PIX não vazia.
 
 ## Validação
 
