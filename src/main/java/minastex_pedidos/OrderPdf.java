@@ -32,6 +32,13 @@ final class OrderPdf {
         }
     }
 
+    /**
+     * Prepara valores e condições completas de presença para o template PDF.
+     *
+     * @param order pedido usado para valores e regras opcionais
+     * @param company dados da empresa exibidos no cabeçalho
+     * @return dados simples consumidos pelo DataPdf
+     */
     private static Map<String, Object> data(Store.Order order, Store.Company company) {
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("title", "MINASTEX - Pedido Nº " + order.number + " · " + order.date);
@@ -73,9 +80,14 @@ final class OrderPdf {
         data.put("prazo", value(order.paymentTerm));
         data.put("hasCommercialInfo", !value(order.payment).isBlank()
                 || !value(order.freight).isBlank() || !value(order.paymentTerm).isBlank());
+        data.put("podeExibirPagamento", !value(order.payment).isBlank());
+        data.put("podeExibirFrete", !value(order.freight).isBlank());
+        data.put("podeExibirPrazo", !value(order.paymentTerm).isBlank());
         data.put("pickup", value(order.pickupDate));
         data.put("notes", value(order.notes));
         data.put("showBank", order.includeBank && !order.bankText.isBlank());
+        data.put("podeExibirPix", order.includeBank && !order.bankText.isBlank()
+                && !value(order.pixAccount).isBlank());
         data.put("bankText", value(order.bankText));
         data.put("pix", value(order.pixAccount));
         return data;

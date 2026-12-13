@@ -128,7 +128,7 @@
         "type": "COLUMNS", "gap": 20, "minHeight": 60, "spacingAfter": 10,
         "columns": [
           { "weight": 1, "body": [
-            { "type": "IF", "path": "payment", "body": [
+            { "type": "IF", "path": "podeExibirPagamento", "body": [
               { "type": "LINE", "width": 2, "color": "#9ECD85", "spacingAfter": 12 },
               { "type": "TEXT", "value": "FORMA DE PAGAMENTO", "fontSize": 7, "bold": true,
                 "color": "#68788C", "spacingAfter": 2 },
@@ -137,7 +137,7 @@
             ]}
           ]},
           { "weight": 1, "body": [
-            { "type": "IF", "path": "frete", "body": [
+            { "type": "IF", "path": "podeExibirFrete", "body": [
               { "type": "LINE", "width": 2, "color": "#9ECD85", "spacingAfter": 12 },
               { "type": "TEXT", "value": "FRETE", "fontSize": 7, "bold": true,
                 "color": "#68788C", "spacingAfter": 2 },
@@ -146,7 +146,7 @@
             ]}
           ]},
           { "weight": 1, "body": [
-            { "type": "IF", "path": "prazo", "body": [
+            { "type": "IF", "path": "podeExibirPrazo", "body": [
               { "type": "LINE", "width": 2, "color": "#9ECD85", "spacingAfter": 12 },
               { "type": "TEXT", "value": "PRAZO", "fontSize": 7, "bold": true,
                 "color": "#68788C", "spacingAfter": 2 },
@@ -168,7 +168,7 @@
       { "type": "BAND", "value": "DADOS BANCÁRIOS", "height": 20,
         "backgroundColor": "#EEF3F9", "color": "#1F4E89", "fontSize": 8, "bold": true, "spacingAfter": 5 },
       { "type": "TEXT", "value": "${bankText}", "fontSize": 8, "spacingAfter": 3 },
-      { "type": "IF", "path": "pix", "body": [
+      { "type": "IF", "path": "podeExibirPix", "body": [
         { "type": "TEXT", "value": "PIX: ${pix}", "fontSize": 8, "spacingAfter": 0 }
       ]}
     ]}
