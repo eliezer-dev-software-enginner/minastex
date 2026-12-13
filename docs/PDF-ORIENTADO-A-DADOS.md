@@ -58,6 +58,12 @@ O mapeamento de dados calcula `podeExibirPagamento`, `podeExibirFrete`,
 de presença do campo; por exemplo, `podeExibirPix` exige dados bancários
 habilitados e preenchidos, além de uma chave PIX não vazia.
 
+O template de produção `src/main/resources/pdf/order.jsonc` usa fluxo,
+`pageHeader` e tabela paginada. O exemplo absoluto editável no Amigo PDF
+representa uma página de referência, mas não substitui a paginação do pedido
+de produção. Uma conversão precisa preservar o cabeçalho repetido e as linhas
+que continuam em páginas seguintes.
+
 ## Validação
 
 `OrderTest` gera um pedido comercial de uma página para revisão visual e outro de
