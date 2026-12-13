@@ -98,7 +98,8 @@ O funcionamento e o diagnóstico estão em [Empacotamento no GitHub Actions](doc
 ## Base Windows para MSIX
 
 O MSIX local reaproveita um app-image Windows guardado em `static/windows/`.
-A pasta não é versionada; a procedência fica em `static/windows/bases.toml`.
+A pasta não é versionada; o [`static/README.md`](static/README.md) explica a
+convenção e as validações.
 
 ```sh
 python3 scripts/package.py build msix \
@@ -107,8 +108,7 @@ python3 scripts/package.py build msix \
 ```
 
 A base atual usa Java 25.0.5.1 e JavaFX 25.0.1. Ao mudar o JDK ou o JavaFX, gere
-outra base no Windows. Instruções e validações estão em
-[`static/README.md`](static/README.md).
+outra base no Windows.
 
 ## Skill de UI para agentes
 

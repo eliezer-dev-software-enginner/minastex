@@ -1,8 +1,0 @@
-# Bases locais em static/windows/<base>. Os binários não entram no Git.
-#
-# Cada seção [nome] descreve a pasta static/windows/<nome>/.
-# java e javafx registram o runtime exigido por essa base.
-
-[jdk25-javafx25.0.1]
-java = "25.0.5.1"
-javafx = "25.0.1"
