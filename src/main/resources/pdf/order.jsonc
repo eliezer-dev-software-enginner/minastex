@@ -40,8 +40,9 @@
     { "type": "LINE", "width": 2, "color": "#1F4E89", "spacingAfter": 16 }
   ],
   "body": [
-    { "type": "BAND", "value": "DADOS DO CLIENTE", "height": 22,
-      "backgroundColor": "#1F4E89", "color": "#FFFFFF", "fontSize": 9, "bold": true, "spacingAfter": 11 },
+    {"type": "SPACER", "height": 11.0},
+    {"type": "LINE", "width": 22, "color": "#1F4E89", "spacingAfter": 2.5},
+    {"type": "TEXT", "value": "DADOS DO CLIENTE", "fontSize": 9, "bold": true, "color": "#FFFFFF", "align": "LEFT", "padding": 7, "spacingAfter": 7.5},
     { "type": "TEXT", "value": "CLIENTE", "fontSize": 7, "bold": true,
       "color": "#68788C", "spacingAfter": 2 },
     { "type": "TEXT", "value": "${client.name}", "fontSize": 13, "bold": true,
@@ -80,8 +81,9 @@
       { "type": "TEXT", "value": "${client.address}", "fontSize": 8.5,
         "bold": true, "spacingAfter": 11 }
     ]},
-    { "type": "BAND", "value": "ITENS DO PEDIDO", "height": 22,
-      "backgroundColor": "#1F4E89", "color": "#FFFFFF", "fontSize": 9, "bold": true, "spacingAfter": 0 },
+    {"type": "SPACER", "height": 11.0},
+    {"type": "LINE", "width": 22, "color": "#1F4E89", "spacingAfter": 2.5},
+    {"type": "TEXT", "value": "ITENS DO PEDIDO", "fontSize": 9, "bold": true, "color": "#FFFFFF", "align": "LEFT", "padding": 7, "spacingAfter": -3.5},
     {
       "type": "TABLE", "rowsPath": "items", "fontSize": 8.5, "headerFontSize": 8,
       "rowHeight": 29, "cellPadding": 7, "spacingAfter": 15,
@@ -115,15 +117,16 @@
             { "weight": 1, "body": [{ "type": "TEXT", "value": "${ipiLabel}", "fontSize": 8, "bold": true, "align": "RIGHT" }]},
             { "weight": 1, "body": [{ "type": "TEXT", "value": "${ipi}", "fontSize": 9, "align": "RIGHT" }]}
           ]},
-          { "type": "BAND", "value": "TOTAL DO PEDIDO   ${total}", "height": 25,
-            "backgroundColor": "#1F4E89", "color": "#FFFFFF", "fontSize": 10,
-            "bold": true, "align": "RIGHT", "fitMode": "SHRINK", "spacingAfter": 0 }
+          {"type": "SPACER", "height": 12.5},
+          {"type": "LINE", "width": 25, "color": "#1F4E89", "spacingAfter": 3.0},
+          {"type": "TEXT", "value": "TOTAL DO PEDIDO   ${total}", "fontSize": 10, "bold": true, "color": "#FFFFFF", "align": "RIGHT", "padding": 7, "spacingAfter": -3.5}
         ]}
       ]
     },
     { "type": "IF", "path": "hasCommercialInfo", "body": [
-      { "type": "BAND", "value": "INFORMAÇÕES COMERCIAIS", "height": 22,
-        "backgroundColor": "#1F4E89", "color": "#FFFFFF", "fontSize": 9, "bold": true, "spacingAfter": 11 },
+      {"type": "SPACER", "height": 11.0},
+      {"type": "LINE", "width": 22, "color": "#1F4E89", "spacingAfter": 2.5},
+      {"type": "TEXT", "value": "INFORMAÇÕES COMERCIAIS", "fontSize": 9, "bold": true, "color": "#FFFFFF", "align": "LEFT", "padding": 7, "spacingAfter": 7.5},
       {
         "type": "COLUMNS", "gap": 20, "minHeight": 60, "spacingAfter": 10,
         "columns": [
@@ -165,8 +168,9 @@
     ]},
     { "type": "IF", "path": "showBank", "body": [
       { "type": "SPACER", "height": 5 },
-      { "type": "BAND", "value": "DADOS BANCÁRIOS", "height": 20,
-        "backgroundColor": "#EEF3F9", "color": "#1F4E89", "fontSize": 8, "bold": true, "spacingAfter": 5 },
+      {"type": "SPACER", "height": 10.0},
+      {"type": "LINE", "width": 20, "color": "#EEF3F9", "spacingAfter": 2.0},
+      {"type": "TEXT", "value": "DADOS BANCÁRIOS", "fontSize": 8, "bold": true, "color": "#1F4E89", "align": "LEFT", "padding": 7, "spacingAfter": 2.0},
       { "type": "TEXT", "value": "${bankText}", "fontSize": 8, "spacingAfter": 3 },
       { "type": "IF", "path": "podeExibirPix", "body": [
         { "type": "TEXT", "value": "PIX: ${pix}", "fontSize": 8, "spacingAfter": 0 }

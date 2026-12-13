@@ -8,12 +8,13 @@ e pode ser migrado posteriormente, sem vincular a biblioteca ao domínio de pesa
 ## Responsabilidades
 
 - `src/main/resources/pdf/order.jsonc` define página, fontes, cabeçalho, logomarca,
-  faixas de seção, colunas, tabela, condições comerciais, cores e espaçamentos.
+  linhas espessas com textos de seção, colunas, tabela, condições comerciais,
+  cores e espaçamentos.
 - `src/main/resources/assets/minastex-logo-pdf.png` é a variante recortada da
   identidade oficial usada no cabeçalho, sem as margens brancas do arquivo original.
 - `OrderPdf` transforma `Store.Order` e `Store.Company` em mapas com valores já
   calculados e formatados. Ele não conhece PDFBox nem coordenadas de desenho.
-- `DataPdf` interpreta o JSONC, resolve expressões `${campo}`, compõe faixas e
+- `DataPdf` interpreta o JSONC, resolve expressões `${campo}`, compõe linhas e
   colunas, estiliza e pagina tabelas, repete o cabeçalho e grava o documento.
 - `AppController` usa o mesmo caminho para prévia e exportação.
 
@@ -41,9 +42,9 @@ linha conforme o texto e mantém a paginação da tabela, inclusive quando um it
 passa para a página seguinte.
 
 O resumo financeiro reserva 50% da largura útil para subtotal, IPI e total, de
-modo que valores usuais mantenham a fonte de 10 pt. A faixa `TOTAL DO PEDIDO`
-também usa `fitMode: "SHRINK"` como proteção para valores excepcionalmente longos:
-ela preserva o texto completo e nunca o substitui por reticências.
+modo que valores usuais mantenham a fonte de 10 pt. O total usa um `TEXT`
+alinhado à direita sobre uma `LINE` espessa. O motor quebra o texto caso
+um valor excepcionalmente longo exceda a largura disponível.
 
 Nome, CPF/CNPJ, telefone, e-mail e endereço do cliente são copiados para o pedido
 quando ele é salvo. Esse snapshot evita que uma edição futura do cadastro altere um documento
@@ -63,6 +64,13 @@ O template de produção `src/main/resources/pdf/order.jsonc` usa fluxo,
 representa uma página de referência, mas não substitui a paginação do pedido
 de produção. Uma conversão precisa preservar o cabeçalho repetido e as linhas
 que continuam em páginas seguintes.
+Para editar o template de produção no modo de fluxo do Amigo PDF, carregue
+`src/main/resources/pdf/order.jsonc` e, para a prévia, selecione
+`docs/examples/order-preview-data.json`. Esse arquivo contém apenas dados
+ilustrativos e não é usado pelo pedido gerado em produção.
+Os títulos de seção são compostos por `SPACER`, `LINE` e `TEXT` com
+`padding` horizontal, sem `BAND`. O Amigo PDF preserva o código de fluxo e
+permite editá-lo em JSONC; a prévia usa o mesmo motor DataPdf do aplicativo.
 
 ## Validação
 
@@ -76,7 +84,7 @@ bancários opcionais. Os artefatos
 de diagnóstico ficam em `build/reports/pdf-preview/` e não são versionados.
 
 `DataPdfTest`, em `pack-utilities`, testa o motor isoladamente com JSONC, repetição,
-condição, faixas coloridas, colunas, tabela estilizada e paginação. Ao alterar o
+condição, linhas coloridas, colunas, tabela estilizada e paginação. Ao alterar o
 motor, execute e publique a biblioteca antes de validar o aplicativo:
 
 ```sh
