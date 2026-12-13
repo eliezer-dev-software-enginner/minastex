@@ -63,7 +63,7 @@ O template de produção `src/main/resources/pdf/order.jsonc` usa fluxo,
 representa uma página de referência, mas não substitui a paginação do pedido
 de produção. Uma conversão precisa preservar o cabeçalho repetido e as linhas
 que continuam em páginas seguintes.
-Para editar o template de produção no modo de fluxo do Amigo PDF, carregue
+Para editar o template de produção no Amigo PDF, carregue
 `src/main/resources/pdf/order.jsonc` e, para a prévia, selecione
 `docs/examples/order-preview-data.json`. Esse arquivo contém apenas dados
 ilustrativos e não é usado pelo pedido gerado em produção.
