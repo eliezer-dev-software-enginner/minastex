@@ -3,5 +3,6 @@ build/
 dist/
 .packaging/
 .idea/
+.settings/
 *.iml
 static/windows/*/
