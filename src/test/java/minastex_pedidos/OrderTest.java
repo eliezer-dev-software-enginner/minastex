@@ -24,9 +24,9 @@ class OrderTest {
 
     @SuppressWarnings("unchecked")
     @Test void amigoPdfPreviewDataRendersProductionTemplateAcrossPages() throws Exception {
-        String template = Files.readString(Path.of("src/main/resources/pdf/order.jsonc"));
         String sample = Files.readString(Path.of("docs/examples/order-preview-data.json"));
         Map<String, Object> data = new ObjectMapper().readValue(sample, new TypeReference<>() {});
+        String template = OrderPdf.template(data);
         List<Map<String, Object>> rows = new ArrayList<>();
         Map<String, Object> example = (Map<String, Object>) ((List<?>) data.get("items")).getFirst();
         for (int i = 0; i < 90; i++) rows.add(example);
@@ -248,8 +248,11 @@ class OrderTest {
                 String jsonc = new String(template.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
                 int label = jsonc.indexOf("\"value\": \"${order.label}\"");
                 int number = jsonc.indexOf("\"value\": \"${order.number}\"");
-                int company = jsonc.indexOf("\"path\": \"company.hasLegal\"");
-                assertTrue(label < number && number < company);
+                String sections = Files.readString(Path.of("src/main/resources/pdf/order-sections.jsonc"));
+                assertTrue(label < number);
+                assertTrue(sections.contains("companyLegal"));
+                assertFalse(jsonc.contains("\"type\": \"IF\""));
+                assertFalse(sections.contains("\"type\": \"IF\""));
                 assertFalse(jsonc.contains("\"type\": \"COLUMNS\""));
                 assertFalse(jsonc.contains("\"type\": \"SPACER\""));
                 assertFalse(jsonc.contains("\"type\": \"BAND\""));

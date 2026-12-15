@@ -63,8 +63,8 @@ identificação do pedido, cliente, itens, total e condições comerciais.
 `./gradlew test` valida os cálculos, a persistência de snapshots e o PDF com
 paginação, cabeçalho contendo número/data do pedido, identidade azul/amarela,
 tabela comercial, dados do cliente e dados bancários opcionais. O PDF é gerado
-pelo `DataPdf` de `pack-utilities`; o layout
-orientado a dados está em `src/main/resources/pdf/order.jsonc`, sem coordenadas
+pelo `DataPdf` de `pack-utilities`; o layout orientado a dados é composto de
+`src/main/resources/pdf/order.jsonc` e `src/main/resources/pdf/order-sections.jsonc`, sem coordenadas
 PDFBox no código da aplicação. [Veja a arquitetura do documento](docs/PDF-ORIENTADO-A-DADOS.md).
 `./gradlew run` abre a interface.
 Para desenvolver com live reload, use `megalodonte dev --project .`. O CLI mapeia
@@ -83,7 +83,7 @@ Use `--no-restart-on-incompatible` somente quando preferir manter a geração an
 
 O projeto foi registrado como `local_only` em `workspace.toml` e possui Git
 próprio, conforme gerado pelo CLI. O motor PDF e as fontes DejaVu Sans regular e
-negrito são fornecidos por `pack-utilities`; o aplicativo mantém somente o template
+negrito são fornecidos por `pack-utilities`; o aplicativo mantém os templates
 e a transformação dos dados do pedido.
 O ícone da janela usa `src/main/resources/icon.png`; o empacotamento usa esse
 PNG no Linux e `src/main/resources/icon.ico` no Windows. No Linux, a aplicação

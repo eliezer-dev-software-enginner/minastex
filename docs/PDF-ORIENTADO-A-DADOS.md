@@ -8,18 +8,19 @@ e pode ser migrado posteriormente, sem vincular a biblioteca ao domínio de pesa
 ## Responsabilidades
 
 - `src/main/resources/pdf/order.jsonc` define página, fontes, cabeçalho, logomarca,
-  linhas espessas com textos de seção, tabela, condições comerciais,
-  cores e espaçamentos.
+  linhas espessas com textos de seção, tabela, cores e espaçamentos.
+- `src/main/resources/pdf/order-sections.jsonc` reúne os blocos opcionais estáticos.
 - `src/main/resources/assets/minastex-logo-pdf.png` é a variante recortada da
   identidade oficial usada no cabeçalho, sem as margens brancas do arquivo original.
 - `OrderPdf` transforma `Store.Order` e `Store.Company` em mapas com valores já
-  calculados e formatados. Ele não conhece PDFBox nem coordenadas de desenho.
+  calculados e formatados e compõe um template com as seções aplicáveis ao pedido.
+  Ele não conhece PDFBox nem coordenadas de desenho.
 - `DataPdf` interpreta o JSONC, resolve expressões `${campo}`, compõe texto e
   linhas, estiliza e pagina tabelas, repete o cabeçalho e grava o documento.
 - `AppController` usa o mesmo caminho para prévia e exportação.
 
-O template é a fonte de verdade do layout. Mudanças de apresentação devem ser feitas
-nele; cálculos comerciais e formatações do domínio permanecem no aplicativo. A API do
+Os dois arquivos JSONC são a fonte de verdade do layout. Mudanças de apresentação devem
+ser feitas neles; cálculos comerciais e formatações do domínio permanecem no aplicativo. A API do
 motor não recebe classes Minastex, o que permite reutilizá-la em outros projetos.
 
 ## Identidade do pedido
@@ -54,11 +55,12 @@ Documento, telefone, e-mail, endereço, observações, forma de pagamento, frete
 prazo são blocos opcionais: o PDF não renderiza o respectivo rótulo nem reserva
 sua área quando o valor está vazio.
 O mapeamento de dados calcula `podeExibirPagamento`, `podeExibirFrete`,
-`podeExibirPrazo` e `podeExibirPix`. Cada condição representa a regra completa
-de presença do campo; por exemplo, `podeExibirPix` exige dados bancários
-habilitados e preenchidos, além de uma chave PIX não vazia.
+`podeExibirPrazo` e `podeExibirPix`. `OrderPdf` seleciona separadamente cada bloco
+estático, preservando todas as combinações de campos opcionais. Por exemplo,
+o bloco PIX exige dados bancários habilitados e preenchidos, além de uma chave
+PIX não vazia. O template entregue ao `DataPdf` não contém elementos `IF`.
 
-O template de produção `src/main/resources/pdf/order.jsonc` usa fluxo,
+O template de produção composto a partir de `order.jsonc` e `order-sections.jsonc` usa fluxo,
 `pageHeader` e tabela paginada. O exemplo absoluto editável no Amigo PDF
 representa uma página de referência, mas não substitui a paginação do pedido
 de produção. Uma conversão precisa preservar o cabeçalho repetido e as linhas
@@ -66,7 +68,7 @@ que continuam em páginas seguintes.
 O `order.jsonc` de produção ainda não pode ser aberto no canvas editável do
 Amigo PDF. O editor recusa esse arquivo sem substituir o documento visual aberto.
 `docs/examples/order-preview-data.json` contém dados ilustrativos para avaliar
-o template diretamente com o motor DataPdf; não é usado no pedido de produção.
+o template composto com o motor DataPdf; não é usado no pedido de produção.
 Os títulos de seção são compostos por `LINE` e `TEXT` com
 `spacingBefore` e `padding` horizontal.
 
@@ -82,7 +84,7 @@ bancários opcionais. Os artefatos
 de diagnóstico ficam em `build/reports/pdf-preview/` e não são versionados.
 
 `DataPdfTest`, em `pack-utilities`, testa o motor isoladamente com JSONC, repetição,
-condição, linhas coloridas, tabela estilizada e paginação. Ao alterar o
+rejeição de `IF`, linhas coloridas, tabela estilizada e paginação. Ao alterar o
 motor, execute e publique a biblioteca antes de validar o aplicativo:
 
 ```sh
@@ -90,7 +92,7 @@ cd applications/pack-utilities
 ./gradlew test publishToMavenLocal
 
 cd ../minastex-pedidos
-./gradlew test --tests minastex_pedidos.OrderTest --rerun-tasks
+./gradlew test -PuseLocalSources=false --rerun-tasks
 ```
 
 O teste `OrderTest.generatesTenItemSampleOrder` gera um pedido fictício completo

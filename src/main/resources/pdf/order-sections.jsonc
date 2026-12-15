@@ -1,0 +1,187 @@
+// Fragmentos opcionais selecionados por OrderPdf; nenhum contém IF.
+{
+  "companyLegal": [
+    {
+      "type": "TEXT",
+      "value": "${company.legalLine}",
+      "fontSize": 6.5,
+      "bold": true,
+      "color": "#1F4E89",
+      "position": {
+        "x": 40,
+        "y": 173,
+        "width": 300
+      }
+    }
+  ],
+  "companyAddress": [
+    {
+      "type": "TEXT",
+      "value": "${company.address}",
+      "fontSize": 6.5,
+      "color": "#46566A",
+      "position": {
+        "x": 40,
+        "y": 184,
+        "width": 300
+      }
+    }
+  ],
+  "companyContact": [
+    {
+      "type": "TEXT",
+      "value": "${company.phone} · ${company.email}",
+      "fontSize": 6.5,
+      "color": "#46566A",
+      "position": {
+        "x": 40,
+        "y": 195,
+        "width": 300
+      }
+    }
+  ],
+  "clientDocument": [
+    {
+      "type": "TEXT",
+      "value": "CPF / CNPJ: ${client.document}",
+      "fontSize": 8,
+      "bold": true,
+      "color": "#1F4E89",
+      "spacingAfter": 3
+    }
+  ],
+  "clientPhone": [
+    {
+      "type": "TEXT",
+      "value": "TELEFONE: ${client.phone}",
+      "fontSize": 8,
+      "bold": true,
+      "color": "#1F4E89",
+      "spacingAfter": 3
+    }
+  ],
+  "clientEmail": [
+    {
+      "type": "TEXT",
+      "value": "E-MAIL: ${client.email}",
+      "fontSize": 8,
+      "bold": true,
+      "color": "#1F4E89",
+      "spacingAfter": 3
+    }
+  ],
+  "clientAddress": [
+    {
+      "type": "TEXT",
+      "value": "ENDEREÇO: ${client.address}",
+      "fontSize": 8,
+      "spacingAfter": 5
+    }
+  ],
+  "notes": [
+    {
+      "type": "TEXT",
+      "value": "OBSERVAÇÕES: ${notes}",
+      "fontSize": 8,
+      "spacingAfter": 5
+    }
+  ],
+  "commercialHeader": [
+    {
+      "type": "LINE",
+      "width": 22,
+      "color": "#1F4E89",
+      "spacingAfter": 2.5,
+      "spacingBefore": 11.0
+    },
+    {
+      "type": "TEXT",
+      "value": "INFORMAÇÕES COMERCIAIS",
+      "fontSize": 9,
+      "bold": true,
+      "color": "#FFFFFF",
+      "align": "LEFT",
+      "padding": 7,
+      "spacingAfter": 7.5
+    }
+  ],
+  "payment": [
+    {
+      "type": "TEXT",
+      "value": "FORMA DE PAGAMENTO: ${payment}",
+      "fontSize": 8,
+      "bold": true,
+      "color": "#1F4E89",
+      "spacingAfter": 4
+    }
+  ],
+  "freight": [
+    {
+      "type": "TEXT",
+      "value": "FRETE: ${frete}",
+      "fontSize": 8,
+      "bold": true,
+      "color": "#1F4E89",
+      "spacingAfter": 4
+    }
+  ],
+  "paymentTerm": [
+    {
+      "type": "TEXT",
+      "value": "PRAZO: ${prazo}",
+      "fontSize": 8,
+      "bold": true,
+      "color": "#1F4E89",
+      "spacingAfter": 4
+    }
+  ],
+  "pickup": [
+    {
+      "type": "TEXT",
+      "value": "Retirada: ${pickup}",
+      "fontSize": 8,
+      "spacingAfter": 4
+    }
+  ],
+  "weight": [
+    {
+      "type": "TEXT",
+      "value": "Peso: ${peso}",
+      "fontSize": 8,
+      "spacingAfter": 4
+    }
+  ],
+  "bank": [
+    {
+      "type": "LINE",
+      "width": 20,
+      "color": "#EEF3F9",
+      "spacingAfter": 2.0,
+      "spacingBefore": 15.0
+    },
+    {
+      "type": "TEXT",
+      "value": "DADOS BANCÁRIOS",
+      "fontSize": 8,
+      "bold": true,
+      "color": "#1F4E89",
+      "align": "LEFT",
+      "padding": 7,
+      "spacingAfter": 2.0
+    },
+    {
+      "type": "TEXT",
+      "value": "${bankText}",
+      "fontSize": 8,
+      "spacingAfter": 3
+    }
+  ],
+  "pix": [
+    {
+      "type": "TEXT",
+      "value": "PIX: ${pix}",
+      "fontSize": 8,
+      "spacingAfter": 0
+    }
+  ]
+}
