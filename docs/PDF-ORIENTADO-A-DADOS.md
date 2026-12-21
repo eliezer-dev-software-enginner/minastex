@@ -8,18 +8,19 @@ e pode ser migrado posteriormente, sem vincular a biblioteca ao domínio de pesa
 ## Responsabilidades
 
 - `src/main/resources/pdf/order.jsonc` define página, fontes, cabeçalho, logomarca,
-  linhas espessas com textos de seção, colunas, tabela, condições comerciais,
-  cores e espaçamentos.
+  linhas espessas com textos de seção, tabela, cores e espaçamentos.
+- `src/main/resources/pdf/order-sections.jsonc` reúne os blocos opcionais estáticos.
 - `src/main/resources/assets/minastex-logo-pdf.png` é a variante recortada da
   identidade oficial usada no cabeçalho, sem as margens brancas do arquivo original.
 - `OrderPdf` transforma `Store.Order` e `Store.Company` em mapas com valores já
-  calculados e formatados. Ele não conhece PDFBox nem coordenadas de desenho.
-- `DataPdf` interpreta o JSONC, resolve expressões `${campo}`, compõe linhas e
-  colunas, estiliza e pagina tabelas, repete o cabeçalho e grava o documento.
+  calculados e formatados e compõe um template com as seções aplicáveis ao pedido.
+  Ele não conhece PDFBox nem coordenadas de desenho.
+- `DataPdf` interpreta o JSONC, resolve expressões `${campo}`, compõe texto e
+  linhas, estiliza e pagina tabelas, repete o cabeçalho e grava o documento.
 - `AppController` usa o mesmo caminho para prévia e exportação.
 
-O template é a fonte de verdade do layout. Mudanças de apresentação devem ser feitas
-nele; cálculos comerciais e formatações do domínio permanecem no aplicativo. A API do
+Os dois arquivos JSONC são a fonte de verdade do layout. Mudanças de apresentação devem
+ser feitas neles; cálculos comerciais e formatações do domínio permanecem no aplicativo. A API do
 motor não recebe classes Minastex, o que permite reutilizá-la em outros projetos.
 
 ## Identidade do pedido
@@ -41,8 +42,7 @@ A descrição dos itens usa `wrap: true` no template. O motor aumenta a altura d
 linha conforme o texto e mantém a paginação da tabela, inclusive quando um item
 passa para a página seguinte.
 
-O resumo financeiro reserva 50% da largura útil para subtotal, IPI e total, de
-modo que valores usuais mantenham a fonte de 10 pt. O total usa um `TEXT`
+O resumo financeiro alinha subtotal, IPI e total à direita. O total usa um `TEXT`
 alinhado à direita sobre uma `LINE` espessa. O motor quebra o texto caso
 um valor excepcionalmente longo exceda a largura disponível.
 
@@ -55,22 +55,22 @@ Documento, telefone, e-mail, endereço, observações, forma de pagamento, frete
 prazo são blocos opcionais: o PDF não renderiza o respectivo rótulo nem reserva
 sua área quando o valor está vazio.
 O mapeamento de dados calcula `podeExibirPagamento`, `podeExibirFrete`,
-`podeExibirPrazo` e `podeExibirPix`. Cada condição representa a regra completa
-de presença do campo; por exemplo, `podeExibirPix` exige dados bancários
-habilitados e preenchidos, além de uma chave PIX não vazia.
+`podeExibirPrazo` e `podeExibirPix`. `OrderPdf` seleciona separadamente cada bloco
+estático, preservando todas as combinações de campos opcionais. Por exemplo,
+o bloco PIX exige dados bancários habilitados e preenchidos, além de uma chave
+PIX não vazia. O template entregue ao `DataPdf` não contém elementos `IF`.
 
-O template de produção `src/main/resources/pdf/order.jsonc` usa fluxo,
+O template de produção composto a partir de `order.jsonc` e `order-sections.jsonc` usa fluxo,
 `pageHeader` e tabela paginada. O exemplo absoluto editável no Amigo PDF
 representa uma página de referência, mas não substitui a paginação do pedido
 de produção. Uma conversão precisa preservar o cabeçalho repetido e as linhas
 que continuam em páginas seguintes.
-Para editar o template de produção no modo de fluxo do Amigo PDF, carregue
-`src/main/resources/pdf/order.jsonc` e, para a prévia, selecione
-`docs/examples/order-preview-data.json`. Esse arquivo contém apenas dados
-ilustrativos e não é usado pelo pedido gerado em produção.
-Os títulos de seção são compostos por `SPACER`, `LINE` e `TEXT` com
-`padding` horizontal, sem `BAND`. O Amigo PDF preserva o código de fluxo e
-permite editá-lo em JSONC; a prévia usa o mesmo motor DataPdf do aplicativo.
+O `order.jsonc` de produção ainda não pode ser aberto no canvas editável do
+Amigo PDF. O editor recusa esse arquivo sem substituir o documento visual aberto.
+`docs/examples/order-preview-data.json` contém dados ilustrativos para avaliar
+o template composto com o motor DataPdf; não é usado no pedido de produção.
+Os títulos de seção são compostos por `LINE` e `TEXT` com
+`spacingBefore` e `padding` horizontal.
 
 ## Validação
 
@@ -84,15 +84,15 @@ bancários opcionais. Os artefatos
 de diagnóstico ficam em `build/reports/pdf-preview/` e não são versionados.
 
 `DataPdfTest`, em `pack-utilities`, testa o motor isoladamente com JSONC, repetição,
-condição, linhas coloridas, colunas, tabela estilizada e paginação. Ao alterar o
+rejeição de `IF`, linhas coloridas, tabela estilizada e paginação. Ao alterar o
 motor, execute e publique a biblioteca antes de validar o aplicativo:
 
 ```sh
-cd java-world/utilities-pack
+cd applications/pack-utilities
 ./gradlew test publishToMavenLocal
 
-cd ../../megalodonte-world/applications/minastex-pedidos
-./gradlew test --tests minastex_pedidos.OrderTest --rerun-tasks
+cd ../minastex-pedidos
+./gradlew test -PuseLocalSources=false --rerun-tasks
 ```
 
 O teste `OrderTest.generatesTenItemSampleOrder` gera um pedido fictício completo

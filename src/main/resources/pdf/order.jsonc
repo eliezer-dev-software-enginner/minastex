@@ -1,180 +1,204 @@
+// Layout base do pedido Minastex. Seções opcionais em order-sections.jsonc.
 {
-  // Identidade inspirada no pedido impresso da Minastex; dados continuam externos.
-  "page": { "size": "A4", "orientation": "PORTRAIT", "margin": 40 },
+  "page": {
+    "size": "A4",
+    "orientation": "PORTRAIT",
+    "margin": 40
+  },
   "fonts": {
     "regular": "/pack/utilities/pdf/fonts/DejaVuSans.ttf",
     "bold": "/pack/utilities/pdf/fonts/DejaVuSans-Bold.ttf"
   },
   "pageHeader": [
     {
-      "type": "COLUMNS", "gap": 26, "minHeight": 187, "spacingAfter": 7,
-      "columns": [
-        { "weight": 3, "body": [
-          { "type": "SPACER", "height": 50 },
-          { "type": "TEXT", "value": "${order.label}", "fontSize": 16, "bold": true,
-            "color": "#1F4E89", "spacingAfter": 5 },
-          { "type": "TEXT", "value": "${order.number}", "fontSize": 9, "bold": true,
-            "color": "#1F4E89", "spacingAfter": 2 },
-          { "type": "SPACER", "height": 39 },
-          { "type": "IF", "path": "company.hasLegal", "body": [
-            { "type": "TEXT", "value": "${company.legalLine}", "fontSize": 6.5, "bold": true,
-              "color": "#1F4E89", "spacingAfter": 2 }
-          ]},
-          { "type": "IF", "path": "company.hasAddress", "body": [
-            { "type": "TEXT", "value": "${company.address}", "fontSize": 6.5,
-              "color": "#46566A", "spacingAfter": 2 }
-          ]},
-          { "type": "IF", "path": "company.hasContact", "body": [
-            { "type": "TEXT", "value": "${company.phone} · ${company.email}", "fontSize": 6.5,
-              "color": "#46566A", "spacingAfter": 0 }
-          ]}
-        ]},
-        { "weight": 2, "body": [
-          { "type": "IMAGE", "path": "${company.logo}", "fallbackResource": "/assets/minastex-logo-pdf.png",
-            "maxWidth": 175, "maxHeight": 100, "align": "RIGHT", "spacingAfter": 16 },
-          { "type": "TEXT", "value": "${order.date}", "fontSize": 8,
-            "align": "RIGHT", "color": "#46566A", "spacingAfter": 0 }
-        ]}
-      ]
+      "type": "TEXT",
+      "value": "${order.label}",
+      "fontSize": 16,
+      "bold": true,
+      "color": "#1F4E89",
+      "position": {
+        "x": 40,
+        "y": 90,
+        "width": 270
+      }
     },
-    { "type": "LINE", "width": 2, "color": "#1F4E89", "spacingAfter": 16 }
+    {
+      "type": "TEXT",
+      "value": "${order.number}",
+      "fontSize": 9,
+      "bold": true,
+      "color": "#1F4E89",
+      "position": {
+        "x": 40,
+        "y": 115,
+        "width": 270
+      },
+      "layoutSlot": "order-number"
+    },
+    {
+      "type": "IMAGE",
+      "path": "${company.logo}",
+      "fallbackResource": "/assets/minastex-logo-pdf.png",
+      "position": {
+        "x": 380,
+        "y": 40,
+        "width": 175,
+        "height": 100
+      },
+      "preserveRatio": true
+    },
+    {
+      "type": "TEXT",
+      "value": "${order.date}",
+      "fontSize": 8,
+      "color": "#46566A",
+      "position": {
+        "x": 380,
+        "y": 155,
+        "width": 175
+      }
+    },
+    {
+      "type": "LINE",
+      "width": 2,
+      "color": "#1F4E89",
+      "spacingBefore": 194,
+      "spacingAfter": 16
+    }
   ],
   "body": [
-    {"type": "SPACER", "height": 11.0},
-    {"type": "LINE", "width": 22, "color": "#1F4E89", "spacingAfter": 2.5},
-    {"type": "TEXT", "value": "DADOS DO CLIENTE", "fontSize": 9, "bold": true, "color": "#FFFFFF", "align": "LEFT", "padding": 7, "spacingAfter": 7.5},
-    { "type": "TEXT", "value": "CLIENTE", "fontSize": 7, "bold": true,
-      "color": "#68788C", "spacingAfter": 2 },
-    { "type": "TEXT", "value": "${client.name}", "fontSize": 13, "bold": true,
-      "color": "#1F4E89", "spacingAfter": 11 },
-    { "type": "IF", "path": "hasClientContacts", "body": [
-      {
-        "type": "COLUMNS", "gap": 22, "minHeight": 48, "spacingAfter": 8,
-        "columns": [
-          { "weight": 3, "body": [
-            { "type": "IF", "path": "client.document", "body": [
-              { "type": "TEXT", "value": "CPF / CNPJ", "fontSize": 7, "bold": true,
-                "color": "#68788C", "spacingAfter": 2 },
-              { "type": "TEXT", "value": "${client.document}", "fontSize": 9, "bold": true, "spacingAfter": 0 }
-            ]}
-          ]},
-          { "weight": 2, "body": [
-            { "type": "IF", "path": "client.phone", "body": [
-              { "type": "TEXT", "value": "TELEFONE", "fontSize": 7, "bold": true,
-                "color": "#68788C", "spacingAfter": 2 },
-              { "type": "TEXT", "value": "${client.phone}", "fontSize": 9, "bold": true, "spacingAfter": 0 }
-            ]}
-          ]},
-          { "weight": 2, "body": [
-            { "type": "IF", "path": "client.email", "body": [
-              { "type": "TEXT", "value": "E-MAIL", "fontSize": 7, "bold": true,
-                "color": "#68788C", "spacingAfter": 2 },
-              { "type": "TEXT", "value": "${client.email}", "fontSize": 8, "bold": true, "spacingAfter": 0 }
-            ]}
-          ]}
-        ]
-      }
-    ]},
-    { "type": "IF", "path": "client.address", "body": [
-      { "type": "TEXT", "value": "ENDEREÇO", "fontSize": 7, "bold": true,
-        "color": "#68788C", "spacingAfter": 2 },
-      { "type": "TEXT", "value": "${client.address}", "fontSize": 8.5,
-        "bold": true, "spacingAfter": 11 }
-    ]},
-    {"type": "SPACER", "height": 11.0},
-    {"type": "LINE", "width": 22, "color": "#1F4E89", "spacingAfter": 2.5},
-    {"type": "TEXT", "value": "ITENS DO PEDIDO", "fontSize": 9, "bold": true, "color": "#FFFFFF", "align": "LEFT", "padding": 7, "spacingAfter": -3.5},
     {
-      "type": "TABLE", "rowsPath": "items", "fontSize": 8.5, "headerFontSize": 8,
-      "rowHeight": 29, "cellPadding": 7, "spacingAfter": 15,
-      "headerBackgroundColor": "#245A9B", "headerTextColor": "#FFFFFF",
-      "textColor": "#263445", "alternateRowColor": "#F3F6FA",
-      "borderColor": "#D7DFE9", "borderWidth": 0.45,
-      "columns": [
-        { "header": "DESCRIÇÃO", "value": "${description}", "weight": 4.8, "wrap": true },
-        { "header": "QTD.", "value": "${quantity}", "weight": 1.4, "align": "CENTER" },
-        { "header": "METRAGEM", "value": "${area}", "weight": 1.5, "align": "RIGHT" },
-        { "header": "PREÇO/M²", "value": "${squareMeterPrice}", "weight": 1.4, "align": "RIGHT" },
-        { "header": "TOTAL", "value": "${value}", "weight": 1.6, "align": "RIGHT" }
-      ]
+      "type": "LINE",
+      "width": 22,
+      "color": "#1F4E89",
+      "spacingAfter": 2.5,
+      "spacingBefore": 11.0
     },
     {
-      "type": "COLUMNS", "gap": 18, "minHeight": 78, "spacingAfter": 15,
-      "columns": [
-        { "weight": 1, "body": [
-          { "type": "IF", "path": "notes", "body": [
-            { "type": "TEXT", "value": "OBSERVAÇÕES", "fontSize": 7, "bold": true,
-              "color": "#68788C", "spacingAfter": 2 },
-            { "type": "TEXT", "value": "${notes}", "fontSize": 8, "spacingAfter": 0 }
-          ]}
-        ]},
-        { "weight": 1, "body": [
-          { "type": "COLUMNS", "gap": 8, "minHeight": 14, "columns": [
-            { "weight": 1, "body": [{ "type": "TEXT", "value": "SUBTOTAL", "fontSize": 8, "bold": true, "align": "RIGHT" }]},
-            { "weight": 1, "body": [{ "type": "TEXT", "value": "${subtotal}", "fontSize": 9, "align": "RIGHT" }]}
-          ]},
-          { "type": "COLUMNS", "gap": 8, "minHeight": 14, "columns": [
-            { "weight": 1, "body": [{ "type": "TEXT", "value": "${ipiLabel}", "fontSize": 8, "bold": true, "align": "RIGHT" }]},
-            { "weight": 1, "body": [{ "type": "TEXT", "value": "${ipi}", "fontSize": 9, "align": "RIGHT" }]}
-          ]},
-          {"type": "SPACER", "height": 12.5},
-          {"type": "LINE", "width": 25, "color": "#1F4E89", "spacingAfter": 3.0},
-          {"type": "TEXT", "value": "TOTAL DO PEDIDO   ${total}", "fontSize": 10, "bold": true, "color": "#FFFFFF", "align": "RIGHT", "padding": 7, "spacingAfter": -3.5}
-        ]}
-      ]
+      "type": "TEXT",
+      "value": "DADOS DO CLIENTE",
+      "fontSize": 9,
+      "bold": true,
+      "color": "#FFFFFF",
+      "align": "LEFT",
+      "padding": 7,
+      "spacingAfter": 7.5
     },
-    { "type": "IF", "path": "hasCommercialInfo", "body": [
-      {"type": "SPACER", "height": 11.0},
-      {"type": "LINE", "width": 22, "color": "#1F4E89", "spacingAfter": 2.5},
-      {"type": "TEXT", "value": "INFORMAÇÕES COMERCIAIS", "fontSize": 9, "bold": true, "color": "#FFFFFF", "align": "LEFT", "padding": 7, "spacingAfter": 7.5},
-      {
-        "type": "COLUMNS", "gap": 20, "minHeight": 60, "spacingAfter": 10,
-        "columns": [
-          { "weight": 1, "body": [
-            { "type": "IF", "path": "podeExibirPagamento", "body": [
-              { "type": "LINE", "width": 2, "color": "#9ECD85", "spacingAfter": 12 },
-              { "type": "TEXT", "value": "FORMA DE PAGAMENTO", "fontSize": 7, "bold": true,
-                "color": "#68788C", "spacingAfter": 2 },
-              { "type": "TEXT", "value": "${payment}", "fontSize": 10, "bold": true,
-                "color": "#1F4E89", "spacingAfter": 0 }
-            ]}
-          ]},
-          { "weight": 1, "body": [
-            { "type": "IF", "path": "podeExibirFrete", "body": [
-              { "type": "LINE", "width": 2, "color": "#9ECD85", "spacingAfter": 12 },
-              { "type": "TEXT", "value": "FRETE", "fontSize": 7, "bold": true,
-                "color": "#68788C", "spacingAfter": 2 },
-              { "type": "TEXT", "value": "${frete}", "fontSize": 10, "bold": true,
-                "color": "#1F4E89", "spacingAfter": 0 }
-            ]}
-          ]},
-          { "weight": 1, "body": [
-            { "type": "IF", "path": "podeExibirPrazo", "body": [
-              { "type": "LINE", "width": 2, "color": "#9ECD85", "spacingAfter": 12 },
-              { "type": "TEXT", "value": "PRAZO", "fontSize": 7, "bold": true,
-                "color": "#68788C", "spacingAfter": 2 },
-              { "type": "TEXT", "value": "${prazo}", "fontSize": 10, "bold": true,
-                "color": "#1F4E89", "spacingAfter": 0 }
-            ]}
-          ]}
-        ]
-      }
-    ]},
-    { "type": "IF", "path": "pickup", "body": [
-      { "type": "TEXT", "value": "Retirada: ${pickup}", "fontSize": 8, "spacingAfter": 4 }
-    ]},
-    { "type": "IF", "path": "peso", "body": [
-      { "type": "TEXT", "value": "Peso: ${peso}", "fontSize": 8, "spacingAfter": 4 }
-    ]},
-    { "type": "IF", "path": "showBank", "body": [
-      { "type": "SPACER", "height": 5 },
-      {"type": "SPACER", "height": 10.0},
-      {"type": "LINE", "width": 20, "color": "#EEF3F9", "spacingAfter": 2.0},
-      {"type": "TEXT", "value": "DADOS BANCÁRIOS", "fontSize": 8, "bold": true, "color": "#1F4E89", "align": "LEFT", "padding": 7, "spacingAfter": 2.0},
-      { "type": "TEXT", "value": "${bankText}", "fontSize": 8, "spacingAfter": 3 },
-      { "type": "IF", "path": "podeExibirPix", "body": [
-        { "type": "TEXT", "value": "PIX: ${pix}", "fontSize": 8, "spacingAfter": 0 }
-      ]}
-    ]}
+    {
+      "type": "TEXT",
+      "value": "CLIENTE",
+      "fontSize": 7,
+      "bold": true,
+      "color": "#68788C",
+      "spacingAfter": 2
+    },
+    {
+      "type": "TEXT",
+      "value": "${client.name}",
+      "fontSize": 13,
+      "bold": true,
+      "color": "#1F4E89",
+      "spacingAfter": 11,
+      "layoutSlot": "client-name"
+    },
+    {
+      "type": "LINE",
+      "width": 22,
+      "color": "#1F4E89",
+      "spacingAfter": 2.5,
+      "spacingBefore": 11.0
+    },
+    {
+      "type": "TEXT",
+      "value": "ITENS DO PEDIDO",
+      "fontSize": 9,
+      "bold": true,
+      "color": "#FFFFFF",
+      "align": "LEFT",
+      "padding": 7,
+      "spacingAfter": -3.5
+    },
+    {
+      "type": "TABLE",
+      "rowsPath": "items",
+      "fontSize": 8.5,
+      "headerFontSize": 8,
+      "rowHeight": 29,
+      "cellPadding": 7,
+      "spacingAfter": 15,
+      "headerBackgroundColor": "#245A9B",
+      "headerTextColor": "#FFFFFF",
+      "textColor": "#263445",
+      "alternateRowColor": "#F3F6FA",
+      "borderColor": "#D7DFE9",
+      "borderWidth": 0.45,
+      "columns": [
+        {
+          "header": "DESCRIÇÃO",
+          "value": "${description}",
+          "weight": 4.8,
+          "wrap": true
+        },
+        {
+          "header": "QTD.",
+          "value": "${quantity}",
+          "weight": 1.4,
+          "align": "CENTER"
+        },
+        {
+          "header": "METRAGEM",
+          "value": "${area}",
+          "weight": 1.5,
+          "align": "RIGHT"
+        },
+        {
+          "header": "PREÇO/M²",
+          "value": "${squareMeterPrice}",
+          "weight": 1.4,
+          "align": "RIGHT"
+        },
+        {
+          "header": "TOTAL",
+          "value": "${value}",
+          "weight": 1.6,
+          "align": "RIGHT"
+        }
+      ],
+      "layoutSlot": "items-table"
+    },
+    {
+      "type": "TEXT",
+      "value": "SUBTOTAL   ${subtotal}",
+      "fontSize": 8,
+      "bold": true,
+      "align": "RIGHT",
+      "spacingAfter": 3
+    },
+    {
+      "type": "TEXT",
+      "value": "${ipiLabel}   ${ipi}",
+      "fontSize": 8,
+      "bold": true,
+      "align": "RIGHT",
+      "spacingAfter": 3
+    },
+    {
+      "type": "LINE",
+      "width": 25,
+      "color": "#1F4E89",
+      "spacingAfter": 3.0,
+      "spacingBefore": 12.5
+    },
+    {
+      "type": "TEXT",
+      "value": "TOTAL DO PEDIDO   ${total}",
+      "fontSize": 10,
+      "bold": true,
+      "color": "#FFFFFF",
+      "align": "RIGHT",
+      "padding": 7,
+      "spacingAfter": 11.5,
+      "layoutSlot": "order-total"
+    }
   ]
 }
