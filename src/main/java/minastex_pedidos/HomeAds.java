@@ -22,7 +22,7 @@ import megalodonte.props.FlowRowProps;
 import megalodonte.props.ImageProps;
 import megalodonte.props.TextProps;
 import megalodonte.props.TextTone;
-import megalodonte.v2.Show;
+import megalodonte.Show;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

@@ -42,7 +42,7 @@ final class PedidoScreen implements ScreenComponent {
                 Components.row(Components.field("Data de retirada", model.pickupDate),
                         Components.field("Observações", model.notes)),
                 new Checkbox("Incluir dados bancários no PDF", model.includeBank),
-                megalodonte.v2.Show.when(model.includeBank, () -> new Column(new ColumnProps().spacingOf(8)).children(
+                megalodonte.Show.when(model.includeBank, () -> new Column(new ColumnProps().spacingOf(8)).children(
                         new Select<Store.Account>().items(model.app.store.data.accounts).value(model.account),
                         disgust.io.Pack.TextAreaColumn("Dados bancários", model.bankText, "Dados bancários"))),
                 Components.row(
